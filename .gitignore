@@ -1,0 +1,4 @@
+SAS94License/*.txt
+*.properties
+*.log
+.DS_Store

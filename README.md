@@ -8,11 +8,15 @@ Feel free to use anything here in your environment, and, while I make no promise
 | Utility | What it does |
 | --- | --- |
 | [Collect-HardwareId](#collect-hardwareid) | Collects a device's Windows Autopilot hardware ID and builds CSVs for bulk import into Microsoft Intune. |
+| [SAS94License](#sas94license) | Renews a SAS 9.4 license (SID file) silently through SCCM, with a detection method and a license check. |
 | [Stage-UserProfile](#stage-userprofile) | Pre-creates a local user's Windows profile (folder + registry hive) without an interactive logon. |
 | [TattooRegistry](#tattooregistry) | Writes SCCM Task Sequence environment variables into the registry ("tattooing" a machine). |
 
 ### Collect-HardwareId
 An **Intune Autopilot hardware ID collector**. `collector.ps1` wraps Microsoft's `Get-WindowsAutoPilotInfo.ps1` to gather a device's serial, make/model, Windows Product ID, and Autopilot hardware hash, then writes three CSVs to a directory.
+
+### SAS94License
+An **SCCM application for the yearly SAS 9.4 license renewal**. `install.cmd` applies a SID file silently through SAS Deployment Manager or the SAS Renewal Utility, `Detect-SAS94License.ps1` is the detection method, and `Verify-SAS94License.ps1` prints a machine's license status. See the [folder README](SAS94License/README.md) for setup.
 
 ### Stage-UserProfile
 `Stage-UserProfile.ps1` pre-creates ("stages") the Windows profile for an **existing local account** so that `C:\Users\<UserName>` and its `NTUSER.DAT` hive exist without that user ever logging on interactively — useful during OS deployment/provisioning when an app or service needs the profile ahead of time. It resolves the account to its SID, short-circuits if a profile already exists, and otherwise calls the Win32 `CreateProfile` API in `userenv.dll` via P/Invoke. Requires elevation; pass the account name with `-UserName`.
